@@ -23262,8 +23262,23 @@ function corpusStatusOf(root, corpus, configSource, configPath, projectRoot, pro
     projectSource
   };
 }
+var SERVER_INSTRUCTIONS = [
+  "Layout:",
+  "- platform/dev/<v>: developer docs; <v> = installed major.minor (e.g. 6.7).",
+  "- platform/func: merchant and stock behaviour.",
+  "- guidelines/<v>/: architecture-, code-, qa-guidelines.md; be-/fe-/admin-/storefront- variants.",
+  "- project/: project wiki.",
+  "Locate: grep_docs mode `files`, then read_doc with `section`.",
+  "Never read_doc or list_docs a version directory or its index.md whole.",
+  "Empty result: read platform/synonyms/index.md, then platform/hubs/index.md.",
+  "Installed vendor/ code wins over docs."
+].join(`
+`);
 function createServer(registry2, corpusStatus) {
-  let server = new McpServer({ name: SERVER_NAME, version: SERVER_VERSION }, { jsonSchemaValidator: NO_ELICITATION });
+  let server = new McpServer(
+    { name: SERVER_NAME, version: SERVER_VERSION },
+    { jsonSchemaValidator: NO_ELICITATION, instructions: SERVER_INSTRUCTIONS }
+  );
   return server.registerTool(
     "list_docs",
     {
@@ -23421,6 +23436,7 @@ invokedDirectly && main().catch((err) => {
   console.error("Fatal:", err), process.exit(1);
 });
 export {
+  SERVER_INSTRUCTIONS,
   SERVER_NAME,
   SERVER_VERSION,
   createServer
